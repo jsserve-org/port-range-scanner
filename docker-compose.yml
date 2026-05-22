@@ -1,0 +1,17 @@
+services:
+  port-range-scanner:
+    image: port-range-scanner:latest
+    container_name: port-range-scanner
+    restart: unless-stopped
+    ports:
+      - "3003:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      SCAN_PASSWORD: "${SCAN_PASSWORD:-admin123}"
+      AUTH_SECRET: "${AUTH_SECRET:-change-this-secret-before-public-use}"
+    volumes:
+      - port-range-scanner-data:/app/data
+
+volumes:
+  port-range-scanner-data:
